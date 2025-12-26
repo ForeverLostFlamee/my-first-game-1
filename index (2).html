@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Button Clicker</title>
+</head>
+<body style="background-color:White; font-family:Ariel, sans-serif;">
+
+  <h1 style="text-align:center; background-color:white; border:0px solid black; width:1450px; height:40px; padding:5px; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); margin: 0 auto;">
+    ====================  A game of Odds   ====================
+  </h1>
+
+  <div style="text-align:center; background-color:white; border:0px solid black; width:1450px; height:225px; padding:5px; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); margin: 0 auto;">
+    <br>
+    <h2 style="color:Orange;"> There is a 10% chance that when the button is clicked the number increases by 1. </h2>
+    <h2 style="color:red;"> If you fail to increase, the number resets! </h2>
+    <h2 style="color:Lime;"> You can increase the odds by using the in-game money to upgrade the button! </h2>
+    <h3> Get the number up to 20 and you win </h3>
+    <br><br>
+  </div>
+  <br>
+
+  <h1 id="row" align="center" style="text-align:center; background-color:white; border:0px solid black; width:100px; height:35px; padding:5px; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); margin: 0 auto;">0</h1>
+  <br>
+
+  <div style="text-align:center">
+    <button onClick="Odd()" style="width:150px; border:3px solid black; height:150px; border-radius:100px; background-color:Green; color:White;">
+      <h1> Test your Odds </h1>
+    </button>
+
+    <br><br>
+
+    <h2 style="text-align:center; background-color:white; border:0px solid black; width:1480px; height:30px; padding:5px; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); margin: 0 auto;">
+      -------------------- Upgrades --------------------
+<br><br>
+    </h2>
+    <div style="text-align:center; background-color:white; border:0px solid black; width:500px; height:115px; padding:5px; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); margin: 0 auto;">
+      <h2 style="color:Lime">---- Money ----</h2>
+      <h1 id="currency" style="color:lime">0</h1>
+    </div>
+
+    <br><br>
+
+    <div style="text-align:center; background-color:white; border:0px solid black; width:800px; height:150px; padding:5px; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); margin: 0 auto;">
+      <h3 style="color:Black">- Increase odds by 5% - </h3>
+      <br>
+      <button onClick="iOdd()" style="height:50px; width:100px; border-radius:10%; background-color:lime">
+        <h3 style="text-align:center; border-radius:10%"> 250$ </h3>
+      </button>
+    </div>
+  </div>
+<br>
+<div style="text-align:center">
+      <button onClick="reset()" style="height:100px; width:100px; border-radius:10%; background-color:red">
+        <h3 style="text-align:center; border-radius:10%; margin: 0 auto;"> Restart Game ! </h3>
+</div>
+  <script>
+    // initialize variables
+    let z = 90; // chance threshold
+    let money = 0;
+
+    // load saved data from localStorage
+    window.onload = function() {
+      const savedMoney = localStorage.getItem("money");
+      const savedOdds = localStorage.getItem("odds");
+      const savedCurrent = localStorage.getItem("current");
+
+      if (savedMoney) {
+        money = Number(savedMoney);
+        document.getElementById("currency").innerText = money;
+      }
+
+      if (savedOdds) {
+        z = Number(savedOdds);
+      }
+
+      if (savedCurrent) {
+        document.getElementById("row").innerText = savedCurrent;
+      }
+    }
+
+    function Odd() {
+      const x = document.getElementById("row");
+      let current = Number(x.innerText);
+
+      const randflip = Math.floor(Math.random() * 100) + 1;
+
+      money += 1; // increase money
+      document.getElementById("currency").innerText = money;
+
+      if (randflip > z) {
+        current += 1; // win
+      } else {
+        current = 0; // lose
+      }
+
+      x.innerText = current;
+
+      // save data to localStorage
+      localStorage.setItem("money", money);
+      localStorage.setItem("odds", z);
+      localStorage.setItem("current", current);
+
+      if (current === 20) {
+        alert("🎉 Congratulations! You got the number up to 20. You win! 🎉");
+        x.innerText = 0;
+        localStorage.setItem("current", 0); // reset current
+      }
+    }
+
+    function iOdd() {
+      let current = Number(document.getElementById("row").innerText);
+
+      if (money >= 250) {
+        z -= 5;
+        money -= 250;
+        document.getElementById("currency").innerText = money;
+        alert("Odds are now increased by 5% !");
+      } else {
+        alert("You don't have enough money to upgrade!");
+      }
+
+      // save data to localStorage
+      localStorage.setItem("money", money);
+      localStorage.setItem("odds", z);
+      localStorage.setItem("current", current);
+    }
+function reset() {
+	localStorage.clear();
+	alert("Game has been reset. please reload to apply changes.")
+}
+  </script>
+
+</body>
+</html>
